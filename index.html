@@ -386,6 +386,8 @@ textarea{min-height:100px;resize:vertical}
         <button class="btn btn-secondary btn-sm" onclick="filtrarPorTipo('Broker')" id="filtro-broker">📈 Brokers (67)</button>
         <button class="btn btn-secondary btn-sm" onclick="filtrarPorTipo('Banca Privada')" id="filtro-banco">🏛️ Banca Privada (8)</button>
         <button class="btn btn-secondary btn-sm" onclick="filtrarPorTipo('AFP')" id="filtro-afp">💼 AFP (22)</button>
+        <button class="btn btn-secondary btn-sm" onclick="filtrarPorTipo('Uruguay')" id="filtro-uruguay">🇺🇾 Uruguay (<span id="count-uruguay">0</span>)</button>
+        <button class="btn btn-secondary btn-sm" onclick="filtrarPorTipo('Argentina')" id="filtro-argentina">🇦🇷 Argentina (<span id="count-argentina">0</span>)</button>
       </div>
 
       <div class="table-wrap">
@@ -556,6 +558,8 @@ textarea{min-height:100px;resize:vertical}
           <option value="Broker">Broker</option>
           <option value="Cliente">Cliente</option>
           <option value="Prospecto">Prospecto</option>
+          <option value="Uruguay">Uruguay</option>
+          <option value="Argentina">Argentina</option>
         </select>
       </div>
       <div class="form-group">
@@ -1090,6 +1094,11 @@ function renderizar() {
         `;
       }).join('');
 
+  ['Uruguay','Argentina'].forEach(t => {
+    const el = document.getElementById('count-' + t.toLowerCase());
+    if (el) el.textContent = data.contactos.filter(c => c.tipo === t).length;
+  });
+
   // Contactos completo (con búsqueda Y filtro de tipo)
   let contactosFiltrados = data.contactos.filter(c => {
     // Filtro por tipo
@@ -1515,7 +1524,9 @@ function filtrarPorTipo(tipo) {
     'MFO': 'filtro-mfo',
     'Broker': 'filtro-broker',
     'Banca Privada': 'filtro-banco',
-    'AFP': 'filtro-afp'
+    'AFP': 'filtro-afp',
+    'Uruguay': 'filtro-uruguay',
+    'Argentina': 'filtro-argentina'
   };
   
   if (mapeo[tipo]) {
